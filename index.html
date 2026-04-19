@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Iconos de Bootstrap para un look más moderno -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+</head>
+<body>
+    <main class="contenedor">
+        <!-- aria-label ayuda a los lectores de pantalla a saber qué es este bloque -->
+        <section class="contenedor-calculadora" aria-label="Calculadora">
+            
+            <header class="contenedor-pantalla">
+                <!-- aria-live hace que el resultado se lea en voz alta cuando cambie -->
+                <div class="pantalla" id="pantalla" aria-live="polite" role="status"></div>
+            </header>
+
+            <nav class="contenedor-botones" id="contenedor-botones">
+                <button type="button" class="btn-especial">C</button>
+                <button type="button">.</button>
+                <button type="button">0</button>
+                
+                <button type="button" id="eliminar" aria-label="Borrar último carácter">
+                    &#9003
+                </button>
+
+                <button type="button">7</button>
+                <button type="button">8</button>
+                <button type="button">9</button>
+                <button type="button" class="btn-operador">/</button>
+
+                <button type="button">4</button>
+                <button type="button">5</button>
+                <button type="button">6</button>
+                <button type="button" class="btn-operador">*</button>
+
+                <button type="button">1</button>
+                <button type="button">2</button>
+                <button type="button">3</button>
+                <button type="button" class="btn-operador">-</button>
+
+                <button type="button" class="btn-igual">=</button>
+                <button type="button">0</button>
+                <button type="button" class="btn-operador">+</button>
+            </nav>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

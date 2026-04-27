@@ -40,13 +40,22 @@ contenedor_botones.addEventListener("click", (e) => {
 });
 
 function calcularExpresion(expresion) {
-    // Mantenemos tu función de cálculo
     expresion = expresion.replace(/\s/g, '');
+
+    // Buscar números seguidos de % y los convertimos
+    // 
+    if (expresion.includes('%')) {
+        expresion = expresion.replace(/(\d+(\.\d+)?)%(\d+(\.\d+)?)/g, '($1/100)*$3');
+        expresion = expresion.replace(/(\d+(\.\d+)?)%/g, '($1/100)');
+    }
+
+    // Actualizar el Regex para que acepte el símbolo % temporalmente
     if (!/^[0-9+\-*/.()]+$/.test(expresion)) throw new Error();
     
     try {
-        // eval devuelve un número, lo convertimos a string para que slice() no falle después
-        return eval(expresion).toString(); 
+        // 
+        let resultado = eval(expresion);
+        return Number(resultado.toFixed(8)).toString(); 
     } catch {
         throw new Error();
     }
